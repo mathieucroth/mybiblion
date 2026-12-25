@@ -47,7 +47,7 @@
 <main>
   <span class="brand">MyBiblion</span>
   <h1>Politique de confidentialité</h1>
-  <p class="meta">Dernière mise à jour : 18 décembre 2026</p>
+  <p class="meta">Dernière mise à jour : 25 décembre 2026</p>
 
   <p>MyBiblion est une application de catalogue de bibliothèque personnelle, éditée par Mathieu Roth,
   joignable à <a href="mailto:mybiblion.contact@gmail.com">mybiblion.contact@gmail.com</a>.</p>
@@ -69,7 +69,7 @@
   base de données de l'application, sur l'appareil.</p>
   <p>La caméra sert à lire les codes-barres, à photographier des couvertures et à lire le texte d'une quatrième
   de couverture. Ces traitements se font sur le téléphone : les images ne sont pas envoyées.</p>
-  <p>Les rappels (sorties, retours de prêt) sont des notifications programmées sur le téléphone.</p>
+  <p>Sans compte, les rappels (sorties, retours de prêt) sont des notifications programmées sur le téléphone.</p>
   <p>Une fois par jour, si votre bibliothèque a changé, l'application en enregistre une sauvegarde sur le
   téléphone ; les 7 dernières sont gardées. Elle se désactive dans les Réglages de l'application. Sur Android,
   seules ces sauvegardes sont incluses dans la sauvegarde automatique de votre compte Google ; sur iPhone, elles
@@ -113,6 +113,25 @@
       sont alors effacées. La bibliothèque reste sur votre téléphone.</li>
   </ul>
 
+  <h3>Nouvelles sorties vérifiées par le serveur (avec un compte)</h3>
+  <p>Avec un compte, la recherche des nouvelles sorties se fait aussi sur notre serveur, une fois par jour, pour
+  vous prévenir même quand l'application est fermée. Le téléphone y envoie une liste de suivi :</p>
+  <ul>
+    <li>les auteurs suivis et les séries suivies (nom, titre, premier auteur de la série, numéros de tomes déjà
+      connus) ;</li>
+    <li>les ISBN et les titres des livres de votre bibliothèque, et ceux des sorties déjà trouvées ou masquées,
+      pour ne pas vous annoncer un livre que vous avez déjà ;</li>
+    <li>les langues de livres choisies, la langue de l'application, l'heure des alertes et le fuseau horaire.</li>
+  </ul>
+  <p>Le serveur interroge les mêmes catalogues publics que le téléphone, avec les mêmes informations (nom
+  d'auteur, titre de série). Les sorties trouvées sont enregistrées avec votre compte.</p>
+  <p>Si les alertes sont activées, un identifiant de notification de l'appareil est enregistré sur le serveur pour
+  vous envoyer les notifications. Elles passent par le service de notifications d'Expo (650 Industries, Inc.,
+  États-Unis), qui les transmet à Firebase Cloud Messaging de Google pour Android. Ces services reçoivent cet
+  identifiant et le texte de la notification (par exemple « Nouveau livre de [auteur] » ou le titre d'une
+  sortie), jamais vos notes ni le reste de votre bibliothèque. L'identifiant est effacé quand vous désactivez
+  les alertes, quand vous vous déconnectez ou quand vous supprimez votre compte.</p>
+
   <h3>Rapports de plantage</h3>
   <p>Quand l'application plante ou rencontre une erreur inattendue, un rapport technique est envoyé à Sentry
   (Functional Software, Inc., données hébergées dans l'Union européenne, en Allemagne) pour nous permettre de
@@ -146,7 +165,9 @@
   <h2>Durée de conservation</h2>
   <ul>
     <li>Données sur le téléphone : jusqu'à ce que vous les supprimiez ou désinstalliez l'application.</li>
-    <li>Données du compte : jusqu'à la suppression du compte.</li>
+    <li>Données du compte, liste de suivi des sorties comprise : jusqu'à la suppression du compte.</li>
+    <li>Identifiant de notification : jusqu'à la désactivation des alertes, la déconnexion ou la suppression du
+    compte.</li>
     <li>Listes publiées par lien et leurs réservations : jusqu'à la désactivation du lien ou la suppression du
     compte.</li>
     <li>Rapports de plantage : 30 jours.</li>
